@@ -1,0 +1,15 @@
+name: Something doesn't work
+description: Wrong or late lyrics, a look that breaks, or the app not starting
+body:
+  - type: textarea
+    attributes: { label: What happened, description: A screenshot helps. }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Song or video, description: A link, if it's about one song. }
+  - type: input
+    attributes: { label: LyricWall version, description: Shown at the top of the window. }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Windows version and player, placeholder: 'Windows 11, Spotify app' }
+  - type: textarea
+    attributes: { label: Log, description: "Optional, from %LOCALAPPDATA%\\LyricWall\\log.txt. Read it first: it can contain folder names from your PC, and issues are public." }

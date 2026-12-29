@@ -1,0 +1,31 @@
+name: Build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test
+        run: dotnet build tests -c Release -nologo -v q && tests/bin/Release/net48/Tests.exe
+      - name: Pack
+        run: ./pack.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: LyricWall, path: dist/*.zip }
+  # Pushing a tag such as v1.5 makes a draft release with the zip attached. A person publishes it.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: LyricWall, path: dist }
+      - run: gh release create "$GITHUB_REF_NAME" dist/*.zip --draft --generate-notes --repo "$GITHUB_REPOSITORY"
+        env: { GH_TOKEN: '${{ github.token }}' }

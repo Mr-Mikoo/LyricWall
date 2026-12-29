@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>LyricWall</title>
+<link rel="stylesheet" href="panel.css">
+<header>
+  <h1>LyricWall <small>version 1.5</small></h1>
+  <label class="switch"><input type="checkbox" id="on"><i></i><span id="onText">Lyrics on</span></label>
+</header>
+<main>
+  <section id="looks" aria-label="Looks">
+    <button class="auto" id="auto"><b>Match the song</b><span id="autoText"></span></button>
+    <div id="groups"></div>
+  </section>
+  <aside>
+    <div id="preview"><iframe id="frame" title="Preview" tabindex="-1"></iframe></div>
+    <div id="song"><img id="art" alt=""><div><b id="title">Nothing playing</b><span id="who">Play something in Spotify or YouTube</span></div></div>
+    <div class="nudge" id="songNudge"><span>Timing, this song</span><button data-cmd="songLater" aria-label="This song later">Later</button><output id="songOffset">0 s</output><button data-cmd="songEarlier" aria-label="This song earlier">Earlier</button></div>
+
+    <h2>Listening</h2>
+    <p class="hint" id="earsText"></p>
+    <div class="meter" id="earsBar" hidden><i></i></div>
+    <div class="seg wrap" id="earsPick"><button data-ears="small">Sharp <small>640 MB</small></button><button data-ears="base">Light <small>210 MB</small></button><button data-ears="">Off</button></div>
+    <label class="switch row" id="writeRow"><span>Write down the words when a song has no lyrics</span><input type="checkbox" id="write"><i></i></label>
+
+    <h2>Car</h2>
+    <div id="cars"></div>
+    <div class="row"><span>Paint</span><div class="seg"><button data-paint="real">Its own</button><button data-paint="cover">Album cover</button></div></div>
+    <div class="row"><span>Drives to the</span><div class="seg"><button data-way="left">Left</button><button data-way="right">Right</button></div></div>
+    <p class="hint" id="carHint">Want a real photo instead? Pick a car, press Find, then right-click a picture and choose Copy image. It's added by itself.</p>
+    <div class="finder"><select id="which" aria-label="Car to search for"></select><button id="findCar">Find</button><button data-cmd="pasteCar" class="hot">Paste</button><button data-cmd="addCar">File</button></div>
+
+    <h2>Anime girl</h2>
+    <p class="hint" id="girlHint">Want a character from a show? Pick a name, press Find, then right-click pictures and choose Copy image. They're added by themselves. See-through or plain backgrounds work best.</p>
+    <div class="finder"><select id="who2" aria-label="Character"></select><button id="find">Find</button><button data-cmd="pastePicture" class="hot">Paste</button><button data-cmd="addPicture">File</button></div>
+    <div class="row"><span>She stands on the</span><div class="seg"><button data-side="left">Left</button><button data-side="right">Right</button></div></div>
+    <div id="girls"></div>
+
+    <h2>Style</h2>
+    <label class="slide"><span>Text size</span><output></output><input type="range" id="size" min="0.75" max="1.2" step="0.05"></label>
+    <label class="slide"><span>Beat reaction</span><output></output><input type="range" id="beat" min="0" max="1.6" step="0.1"></label>
+    <label class="slide"><span>Darken background</span><output></output><input type="range" id="dim" min="0" max="0.7" step="0.05"></label>
+    <div class="row"><span>Colors</span><div class="seg"><button id="fromCover">Album cover</button><label id="own" tabindex="-1"><input type="color" id="tint" value="#ff5a8a">My color</label></div></div>
+    <label class="switch row"><span>Floating effects</span><input type="checkbox" id="particles"><i></i></label>
+    <label class="switch row"><span>Flashes on new lines</span><input type="checkbox" id="flash"><i></i></label>
+    <label class="switch row"><span>Song name in the corner</span><input type="checkbox" id="info"><i></i></label>
+    <label class="switch row"><span>Keep switching looks during a song</span><input type="checkbox" id="mix"><i></i></label>
+
+    <h2>General</h2>
+    <label class="switch row"><span>YouTube and browser videos</span><input type="checkbox" id="browsers"><i></i></label>
+    <label class="switch row"><span>Show on all monitors</span><input type="checkbox" id="monitors"><i></i></label>
+    <label class="switch row"><span>Start with Windows</span><input type="checkbox" id="startup"><i></i></label>
+    <div class="nudge"><span>Timing, all songs</span><button data-cmd="allLater" aria-label="All songs later">Later</button><output id="allOffset">0 s</output><button data-cmd="allEarlier" aria-label="All songs earlier">Earlier</button></div>
+    <div class="row end"><button data-cmd="demo" id="demo">Play demo on desktop</button><button data-cmd="quit" class="quiet">Quit LyricWall</button></div>
+  </aside>
+</main>
+<script src="cars.js"></script>
+<script src="panel.js"></script>
+</html>

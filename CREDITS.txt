@@ -1,0 +1,9 @@
+LyricWall includes or downloads:
+  Whisper speech recognition by OpenAI (MIT), models packaged by the sherpa-onnx project
+  sherpa-onnx (Apache 2.0), ONNX Runtime by Microsoft (MIT)
+  NAudio (MIT), SharpZipLib (MIT), WebView2 by Microsoft (BSD-style)
+  Full licence texts: LIBRARY-LICENSES.txt
+  Fonts: see web\fonts\LICENSES.txt    Characters: see web\girls\CREDITS.txt
+  Lyrics: lrclib.net
+  Cars: original drawings made for LyricWall. Car and brand names belong to their
+  owners, who have nothing to do with this app.
