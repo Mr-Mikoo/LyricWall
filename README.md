@@ -19,7 +19,7 @@ Live lyrics on your Windows desktop, behind the icons, while Spotify or YouTube 
 
 You need 64-bit Windows 10 or 11.
 
-1. Download the `LyricWall` zip from [Releases](https://github.com/Mr-Mikoo/LyricWall/releases/latest) (not "Source code") and choose **Extract All**.
+1. Download [LyricWall-1.5.zip](https://github.com/Mr-Mikoo/LyricWall/raw/main/download/LyricWall-1.5.zip) and choose **Extract All**.
 2. Open `LyricWall.exe` in the extracted folder.
 3. Play a song.
 
